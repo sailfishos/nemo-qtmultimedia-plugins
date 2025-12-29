@@ -24,12 +24,11 @@ BuildRequires:  qt5-qtmultimedia-gsttools
 
 %qmake5 
 
-make %{?_smp_mflags}
+%make_build
 
 %install
 %qmake5_install
 
 %files
-%defattr(-,root,root,-)
 %license LICENSE.BSD
 %{_libdir}/qt5/plugins/video/declarativevideobackend/libgstnemovideotexturebackend.so
