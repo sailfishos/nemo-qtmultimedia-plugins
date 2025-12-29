@@ -17,7 +17,11 @@ PKGCONFIG +=\
         gstreamer-1.0 \
         nemo-gstreamer-interfaces-1.0
 
-LIBS += -lqgsttools_p
+equals(QT_MAJOR_VERSION,5):lessThan(QT_MINOR_VERSION,10) {
+  LIBS += -lqgsttools_p
+} else {
+  QT += multimediagsttools-private
+}
 
 # It won't compile without this,
 # the issue is Xlib.h defines Bool as int but  QJsonValue.h has an enum with Bool = 0x1 --> int = 0x1 -> BOOM!
