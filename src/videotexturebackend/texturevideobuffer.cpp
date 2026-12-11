@@ -103,7 +103,11 @@ uchar *TextureVideoBuffer::realMap(MapMode mode, int *numBytes, int *bytesPerLin
             m_image = m_fbo->toImage();
 
         if (numBytes)
+#if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
+            *numBytes = m_image.sizeInBytes();
+#else
             *numBytes = m_image.byteCount();
+#endif
 
         if (bytesPerLine)
             *bytesPerLine = m_image.bytesPerLine();
