@@ -299,7 +299,7 @@ void GStreamerVideoTexture::callVideoFilterRunnables()
             continue;
         }
 
-        QVideoFilterRunnable::RunFlags runFlag = 0;
+        QVideoFilterRunnable::RunFlags runFlag;
         // the only flag we can set for QVideoFilterRunnable is a marker
         //    that this filter is a last filter in chain
         if (i == m_filters.size() - 1) {
@@ -468,10 +468,10 @@ void GStreamerVideoNode::setBoundingRect(
 
     const int offset = orientation / 90;
     QSGGeometry::TexturedPoint2D vertices[] = {
-        { rect.left() , rect.top()   , qAbs(hm - tx[(0 + offset) % 4]), qAbs(vm - ty[(0 + offset) % 4]) },
-        { rect.left() , rect.bottom(), qAbs(hm - tx[(3 + offset) % 4]), qAbs(vm - ty[(3 + offset) % 4]) },
-        { rect.right(), rect.top()   , qAbs(hm - tx[(1 + offset) % 4]), qAbs(vm - ty[(1 + offset) % 4]) },
-        { rect.right(), rect.bottom(), qAbs(hm - tx[(2 + offset) % 4]), qAbs(vm - ty[(2 + offset) % 4]) }
+        { static_cast<float>(rect.left()) , static_cast<float>(rect.top())   , qAbs(hm - tx[(0 + offset) % 4]), qAbs(vm - ty[(0 + offset) % 4]) },
+        { static_cast<float>(rect.left()) , static_cast<float>(rect.bottom()), qAbs(hm - tx[(3 + offset) % 4]), qAbs(vm - ty[(3 + offset) % 4]) },
+        { static_cast<float>(rect.right()), static_cast<float>(rect.top())   , qAbs(hm - tx[(1 + offset) % 4]), qAbs(vm - ty[(1 + offset) % 4]) },
+        { static_cast<float>(rect.right()), static_cast<float>(rect.bottom()), qAbs(hm - tx[(2 + offset) % 4]), qAbs(vm - ty[(2 + offset) % 4]) }
     };
 
     memcpy(m_geometry.vertexDataAsTexturedPoint2D(), vertices, sizeof(vertices));
