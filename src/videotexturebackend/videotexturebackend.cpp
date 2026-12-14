@@ -607,6 +607,11 @@ void NemoVideoTextureBackend::cameraStateChanged(QCamera::State newState)
     }
 }
 
+void NemoVideoTextureBackend::markFiltersChanged()
+{
+    m_filtersChanged = true;
+}
+
 bool NemoVideoTextureBackend::init(QMediaService *service)
 {
     if (!m_sink) {
@@ -772,6 +777,9 @@ QAbstractVideoSurface *NemoVideoTextureBackend::videoSurface() const
 void NemoVideoTextureBackend::appendFilter(QAbstractVideoFilter *filter)
 {
     m_filtersChanged = true;
+    connect(filter, &QAbstractVideoFilter::activeChanged,
+            this, &NemoVideoTextureBackend::markFiltersChanged);
+
     for (auto it = m_filters.begin(); it != m_filters.end(); ++it) {
         FilterInfo &info = *it;
 
@@ -790,6 +798,9 @@ void NemoVideoTextureBackend::clearFilters()
 {
     m_filtersChanged = true;
     for (auto it = m_filters.begin(); it != m_filters.end();) {
+        disconnect(it->filter, &QAbstractVideoFilter::activeChanged,
+                   this, &NemoVideoTextureBackend::markFiltersChanged);
+
         if (it->created) {
             it->destroy = true;
             ++it;

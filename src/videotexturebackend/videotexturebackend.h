@@ -198,6 +198,7 @@ private slots:
     void orientationChanged();
     void sourceChanged();
     void cameraStateChanged(QCamera::State newState);
+    void markFiltersChanged();
 
 private:
     static GstPadProbeReturn probe(GstPad *pad, GstPadProbeInfo *info, void *data);
